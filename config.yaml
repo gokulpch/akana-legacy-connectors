@@ -1,0 +1,57 @@
+codeRepositoryPath: .
+additionalPlanContext: |
+  This repository contains two custom Akana API gateway connectors built as
+  OSGi Java bundles. Java business logic and XML scaffolding (WS-Policy, WSDL,
+  XSD, OSGi MANIFEST.MF, Akana deployment and bundle descriptors) are tightly
+  coupled — XML declares configuration that Java reads at runtime via DOM
+  parsing. Both layers must be analyzed as one unit.
+
+  This is NOT a Java upgrade or transformation. It is a deep codebase analysis.
+
+  Focus areas for the analysis:
+
+  1. INVENTORY — Every Maven module, Java class, XML file, and config file.
+     Identify bundle structure per connector: activator, policy handler, client
+     classes, cache, models, util.
+
+  2. AKANA PLATFORM FOOTPRINT — Identify every Akana-specific file and its role:
+     OSGi MANIFEST.MF, BundleActivator, WS-Policy XML, WSDL/XSD contracts,
+     Akana deployment descriptor XML, bundle descriptor XML, PolicyHandler base
+     class and implementations, DOM-based policy-XML reading, config.properties.
+
+  3. CROSS-LAYER WIRING — Map Java/XML runtime interaction. For each WS-Policy
+     XML element, identify the Java method that reads it. Trace OSGi service
+     registration: MANIFEST -> BundleActivator -> bundle-descriptor.xml ->
+     policy handler. Identify timeout, TTL, rate-limit, fault-mapping values
+     declared in XML and enforced in Java.
+
+  4. BUSINESS INVARIANTS — Detect invariant IDs (INV-CS-*, INV-PF-*, INV-X-*)
+     in file header blocks starting with "Invariants:". For each: state the ID,
+     explain the rule, locate implementation (file + method or XML + element),
+     describe what breaks if violated.
+
+  5. LEGACY MODERNIZATION TARGETS — Group by:
+     LANGUAGE: Java 8 idioms, raw types, anonymous inner classes, StringBuffer,
+     manual null checks, SimpleDateFormat, verbose try/catch/finally.
+     LIBRARIES: Apache HttpClient 3.1, commons-logging, javax.xml.ws, DOM via
+     org.w3c.dom, javax.* imports, Jedis 2.x.
+     PATTERNS: hardcoded endpoints in .properties, hand-rolled synchronized
+     caches, Thread.sleep retry loops, System.out.println, no tests.
+     AKANA SCAFFOLDING: BundleActivator stub, com.akana.policy PolicyHandler,
+     bundle-descriptor service registration, WS-Policy runtime config.
+
+  6. PROTOCOL SURFACES — Per connector: inbound request shapes, outbound request
+     shapes, response shapes (field names, success codes, timestamp formats),
+     protocol quirks (dual request variants, custom success codes, non-standard
+     timestamps).
+
+  7. RISK + DEPENDENCY MAP — Cross-bundle dependencies, risky code paths
+     requiring invariant preservation, anything that must be preserved verbatim
+     on the wire for gateway callers.
+
+  8. READINESS FOR MODERNIZATION — What is straightforward to modernize, what
+     requires invariant preservation and why, which business rules are safe to
+     move across API replacements, which rules cross the Java/XML boundary
+     requiring cross-layer transformation.
+
+  Output as a structured report suitable for reviewing with a customer on screen.

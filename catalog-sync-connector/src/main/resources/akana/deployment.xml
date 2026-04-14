@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Akana Bundle: catalog-sync-connector
+  File:         src/main/resources/akana/deployment.xml
+  Invariants:   N/A (deployment metadata)
+  Smells:       hardcoded-config, verbose-xml
+  NOT FOR PRODUCTION - synthetic demo asset for ATX showcase.
+-->
+<akana-deployment xmlns="http://akana.com/deployment/1.0">
+
+    <bundle>
+        <symbolic-name>com.acme.demo.catalog-sync-connector</symbolic-name>
+        <version>1.0.0</version>
+        <description>Catalog synchronization connector bundle</description>
+    </bundle>
+
+    <policy-attachments>
+        <policy-attachment>
+            <policy-file>akana/policy/catalog-sync.xml</policy-file>
+            <applies-to>
+                <service-qname>{http://acme.example.com/akana/service/catalog}CatalogService</service-qname>
+            </applies-to>
+        </policy-attachment>
+    </policy-attachments>
+
+    <services>
+        <service>
+            <name>CatalogService</name>
+            <wsdl>akana/service/catalog.wsdl</wsdl>
+            <implementation-class>com.acme.demo.catalog.CatalogSyncHandler</implementation-class>
+        </service>
+    </services>
+
+    <target-environment>primary</target-environment>
+
+    <deployment-options>
+        <auto-start>true</auto-start>
+        <start-level>10</start-level>
+    </deployment-options>
+
+</akana-deployment>

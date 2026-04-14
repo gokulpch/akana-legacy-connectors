@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Akana Bundle: catalog-sync-connector
+  File:         src/main/resources/akana/service/catalog.wsdl
+  Invariants:   INV-CS-01, INV-CS-02, INV-CS-03
+  Smells:       verbose-xml, soap-1.1
+  NOT FOR PRODUCTION - synthetic demo asset for ATX showcase.
+-->
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://acme.example.com/akana/service/catalog"
+             xmlns:xs="http://www.w3.org/2001/XMLSchema"
+             targetNamespace="http://acme.example.com/akana/service/catalog">
+
+    <types>
+        <xs:schema>
+            <xs:import namespace="http://acme.example.com/akana/service/catalog"
+                       schemaLocation="catalog.xsd"/>
+        </xs:schema>
+    </types>
+
+    <!-- INV-CS-01: startCatalogSessionWithHandle operation - second step of chained call -->
+
+    <message name="StartCatalogSessionRequestMsg">
+        <part name="parameters" element="tns:StartCatalogSessionRequest"/>
+    </message>
+
+    <message name="StartCatalogSessionResponseMsg">
+        <part name="parameters" element="tns:StartCatalogSessionResponse"/>
+    </message>
+
+    <portType name="CatalogServicePortType">
+        <operation name="startCatalogSessionWithHandle">
+            <input message="tns:StartCatalogSessionRequestMsg"/>
+            <output message="tns:StartCatalogSessionResponseMsg"/>
+        </operation>
+    </portType>
+
+    <binding name="CatalogServiceSoapBinding" type="tns:CatalogServicePortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="startCatalogSessionWithHandle">
+            <soap:operation soapAction="http://acme.example.com/akana/service/catalog/startCatalogSessionWithHandle"/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+    </binding>
+
+    <service name="CatalogService">
+        <documentation>Catalog synchronization service - INV-CS-01 second step</documentation>
+        <port name="CatalogServicePort" binding="tns:CatalogServiceSoapBinding">
+            <soap:address location="http://provider.example.acme/catalog/soap"/>
+        </port>
+    </service>
+
+</definitions>

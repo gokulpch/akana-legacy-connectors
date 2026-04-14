@@ -1,0 +1,22 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Catalog Sync Connector
+Bundle-SymbolicName: com.acme.demo.catalog-sync-connector
+Bundle-Version: 1.0.0
+Bundle-Activator: com.acme.demo.catalog.BundleActivator
+Bundle-Vendor: LG
+Bundle-Description: Akana catalog synchronization connector - NOT FOR PRODUCTION
+Import-Package: javax.xml.namespace,
+ javax.xml.parsers,
+ javax.xml.soap,
+ javax.xml.ws,
+ javax.xml.ws.handler,
+ javax.xml.ws.soap,
+ org.osgi.framework,
+ org.apache.commons.httpclient,
+ org.apache.commons.httpclient.methods,
+ org.apache.commons.logging,
+ org.w3c.dom,
+ org.xml.sax
+Export-Package: com.acme.demo.catalog
+Bundle-ClassPath: .

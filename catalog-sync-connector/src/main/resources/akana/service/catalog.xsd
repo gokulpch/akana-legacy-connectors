@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Akana Bundle: catalog-sync-connector
+  File:         src/main/resources/akana/service/catalog.xsd
+  Invariants:   INV-CS-02, INV-CS-03
+  Smells:       verbose-xml
+  NOT FOR PRODUCTION - synthetic demo asset for ATX showcase.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://acme.example.com/akana/service/catalog"
+           targetNamespace="http://acme.example.com/akana/service/catalog"
+           elementFormDefault="qualified">
+
+    <!-- INV-CS-02: responseCode field must be exact name -->
+    <!-- INV-CS-03: response envelope must carry handle, locale, newAlert -->
+
+    <xs:element name="SessionHandleRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="clientId" type="xs:string"/>
+                <xs:element name="grantType" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="SessionHandleResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- INV-CS-02: exact field name responseCode -->
+                <xs:element name="responseCode" type="xs:int"/>
+                <!-- INV-CS-03: exact field names -->
+                <xs:element name="handle" type="xs:string"/>
+                <xs:element name="locale" type="xs:string"/>
+                <xs:element name="newAlert" type="xs:boolean"/>
+                <xs:element name="expiresIn" type="xs:int" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="StartCatalogSessionRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="handle" type="xs:string"/>
+                <xs:element name="pagingSetting" type="tns:PagingSetting"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="PagingSetting">
+        <xs:sequence>
+            <xs:element name="pageSize" type="xs:int"/>
+            <xs:element name="pageNumber" type="xs:int"/>
+            <xs:element name="cursor" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="StartCatalogSessionResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- INV-CS-02: exact field name responseCode -->
+                <xs:element name="responseCode" type="xs:int"/>
+                <!-- INV-CS-03: exact field names -->
+                <xs:element name="locale" type="xs:string"/>
+                <xs:element name="newAlert" type="xs:boolean"/>
+                <xs:element name="handle" type="xs:string"/>
+                <xs:element name="cursor" type="xs:string" minOccurs="0"/>
+                <xs:element name="items" type="tns:CatalogItemList"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="CatalogItemList">
+        <xs:sequence>
+            <xs:element name="catalogItem" type="tns:CatalogItem" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="CatalogItem">
+        <xs:sequence>
+            <xs:element name="id" type="xs:string"/>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="price" type="xs:decimal"/>
+            <xs:element name="category" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Akana Bundle: provider-fetch-connector
+  File:         src/main/resources/akana/policy/provider-fetch.xml
+  Invariants:   INV-X-01, INV-X-02, INV-PF-02
+  Smells:       hardcoded-config
+  NOT FOR PRODUCTION - synthetic demo asset for ATX showcase.
+-->
+<wsp:Policy xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy"
+            xmlns:lg="http://acme.example.com/akana/policy/fetch">
+
+    <wsp:ExactlyOne>
+        <wsp:All>
+            <!-- INV-X-01: timeout read by Java via DOM parsing -->
+            <lg:timeout millis="30000"/>
+
+            <!-- INV-PF-02: per-IP rate limit configuration -->
+            <lg:rateLimit perIpPer24h="24"/>
+
+            <!-- INV-X-02: fault mapping rules -->
+            <lg:faultMapping>
+                <lg:rule providerCode="0" outcome="success"/>
+                <lg:rule default="true" outcome="failure"/>
+            </lg:faultMapping>
+
+            <lg:endpoints>
+                <lg:fetchEndpoint>${fetch.provider.endpoint}</lg:fetchEndpoint>
+            </lg:endpoints>
+
+            <lg:retry maxAttempts="3" backoffMillis="500"/>
+
+        </wsp:All>
+    </wsp:ExactlyOne>
+
+</wsp:Policy>

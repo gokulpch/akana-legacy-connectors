@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Akana Bundle: catalog-sync-connector
+  File:         src/main/resources/akana/bundle-descriptor.xml
+  Invariants:   N/A (OSGi service registration)
+  Smells:       osgi-scaffolding, verbose-xml
+  NOT FOR PRODUCTION - synthetic demo asset for ATX showcase.
+-->
+<bundle-descriptor xmlns="http://akana.com/bundle/1.0">
+
+    <bundle-info>
+        <name>catalog-sync-connector</name>
+        <vendor>ACME Corp</vendor>
+        <version>1.0.0</version>
+    </bundle-info>
+
+    <services>
+        <service>
+            <interface>com.akana.policy.PolicyHandler</interface>
+            <implementation>com.acme.demo.catalog.CatalogSyncHandler</implementation>
+            <properties>
+                <property name="policy.name" value="CatalogSync"/>
+                <property name="policy.version" value="1.0"/>
+                <property name="service.ranking" value="100"/>
+            </properties>
+        </service>
+    </services>
+
+    <exported-packages>
+        <package>com.acme.demo.catalog</package>
+    </exported-packages>
+
+    <references>
+        <reference>
+            <interface>org.osgi.service.log.LogService</interface>
+            <cardinality>0..1</cardinality>
+        </reference>
+    </references>
+
+    <policy-files>
+        <policy-file>akana/policy/catalog-sync.xml</policy-file>
+    </policy-files>
+
+    <wsdl-files>
+        <wsdl-file>akana/service/catalog.wsdl</wsdl-file>
+    </wsdl-files>
+
+</bundle-descriptor>

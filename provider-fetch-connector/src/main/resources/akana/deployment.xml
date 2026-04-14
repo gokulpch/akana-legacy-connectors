@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Akana Bundle: provider-fetch-connector
+  File:         src/main/resources/akana/deployment.xml
+  Invariants:   N/A (deployment metadata)
+  Smells:       hardcoded-config, verbose-xml
+  NOT FOR PRODUCTION - synthetic demo asset for ATX showcase.
+-->
+<akana-deployment xmlns="http://akana.com/deployment/1.0">
+
+    <bundle>
+        <symbolic-name>com.acme.demo.provider-fetch-connector</symbolic-name>
+        <version>1.0.0</version>
+        <description>Provider data fetch connector bundle</description>
+    </bundle>
+
+    <policy-attachments>
+        <policy-attachment>
+            <policy-file>akana/policy/provider-fetch.xml</policy-file>
+            <applies-to>
+                <service-name>ProviderFetchService</service-name>
+            </applies-to>
+        </policy-attachment>
+    </policy-attachments>
+
+    <services>
+        <service>
+            <name>ProviderFetchService</name>
+            <rest-descriptor>akana/service/fetch-rest.xml</rest-descriptor>
+            <implementation-class>com.acme.demo.fetch.FetchPolicyHandler</implementation-class>
+        </service>
+    </services>
+
+    <target-environment>primary</target-environment>
+
+    <deployment-options>
+        <auto-start>true</auto-start>
+        <start-level>10</start-level>
+    </deployment-options>
+
+</akana-deployment>

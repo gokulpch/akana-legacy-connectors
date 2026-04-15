@@ -1,8 +1,7 @@
 /*
- * Akana Bundle: provider-fetch-connector
- * File:         src/main/java/com/lg/akana/fetch/model/FetchRequest.java
+ * Spring Boot Application: provider-fetch-service
+ * File:         src/main/java/com/acme/demo/fetch/model/FetchRequest.java
  * Invariants:   INV-PF-01
- * Smells:       Java8, verbose-getters-setters, manual-nulls
  * NOT FOR PRODUCTION - synthetic demo asset for ATX showcase.
  */
 package com.acme.demo.fetch.model;
@@ -50,8 +49,9 @@ public class FetchRequest {
         this.brandID = brandID;
     }
 
+    @Override
     public String toString() {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         sb.append("FetchRequest{");
         sb.append("account='").append(account).append('\'');
         sb.append(", region='").append(region).append('\'');

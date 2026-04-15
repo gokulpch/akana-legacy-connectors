@@ -1,8 +1,7 @@
 /*
- * Akana Bundle: provider-fetch-connector
- * File:         src/main/java/com/lg/akana/fetch/model/FetchResponse.java
+ * Spring Boot Application: provider-fetch-service
+ * File:         src/main/java/com/acme/demo/fetch/model/FetchResponse.java
  * Invariants:   INV-PF-04
- * Smells:       Java8, raw-types, manual-nulls, verbose-getters-setters
  * NOT FOR PRODUCTION - synthetic demo asset for ATX showcase.
  */
 package com.acme.demo.fetch.model;
@@ -15,7 +14,7 @@ import java.util.Map;
  */
 public class FetchResponse {
 
-    private Map payload; // raw type on purpose
+    private Map<String, Object> payload;
     private String cacheKey;
 
     // INV-PF-04: ISO-8601 timestamp as STRING (e.g. "2026-04-20T13:13:15.686Z")
@@ -24,17 +23,17 @@ public class FetchResponse {
     public FetchResponse() {
     }
 
-    public FetchResponse(Map payload, String cacheKey, String expiresIn) {
+    public FetchResponse(Map<String, Object> payload, String cacheKey, String expiresIn) {
         this.payload = payload;
         this.cacheKey = cacheKey;
         this.expiresIn = expiresIn;
     }
 
-    public Map getPayload() {
+    public Map<String, Object> getPayload() {
         return payload;
     }
 
-    public void setPayload(Map payload) {
+    public void setPayload(Map<String, Object> payload) {
         this.payload = payload;
     }
 
@@ -54,8 +53,9 @@ public class FetchResponse {
         this.expiresIn = expiresIn;
     }
 
+    @Override
     public String toString() {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         sb.append("FetchResponse{");
         sb.append("cacheKey='").append(cacheKey).append('\'');
         sb.append(", expiresIn='").append(expiresIn).append('\'');

@@ -1,0 +1,38 @@
+# Catalog Sync Service - Spring Boot Configuration
+# Replaces: WS-Policy XML (catalog-sync.xml) and config.properties
+# Values match original WS-Policy XML exactly (INV-X-01)
+# NOT FOR PRODUCTION - synthetic demo asset for ATX showcase.
+
+catalog-sync:
+  # INV-X-01: timeout read by Java (from <lg:timeout millis="30000"/>)
+  timeout-millis: 30000
+
+  # INV-CS-04: parent-child TTL cascade configuration
+  cache:
+    # From <lg:cacheTtl parentSeconds="3600"/>
+    parent-ttl-seconds: 3600
+    # From <lg:cacheTtl childSeconds="900"/>
+    child-ttl-seconds: 900
+
+  # INV-X-02 + INV-CS-02: fault mapping rules
+  fault-mapping:
+    # From <lg:rule providerCode="0" outcome="success"/>
+    success-code: 0
+
+  # INV-CS-01: Endpoints for two-step chained call
+  endpoints:
+    # Step 1: REST endpoint to fetch session handle
+    handle: ${CATALOG_HANDLE_ENDPOINT:http://provider.example.acme/catalog/realms/CATALOGJ/protocol/session-handle/issue}
+    # Step 2: SOAP endpoint for startCatalogSessionWithHandle
+    soap: ${CATALOG_SOAP_ENDPOINT:http://provider.example.acme/catalog/soap}
+
+  # Client credentials for handle request
+  client-id: catalogsync
+  grant-type: session
+
+# Spring Boot management endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

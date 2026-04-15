@@ -22,7 +22,7 @@
 [INFO] --- cxf-codegen-plugin:4.0.4:wsdl2java (generate-sources) @ catalog-sync-connector ---
 [INFO] Running code generation in fork mode...
 [INFO] The java executable is /usr/lib/jvm/java-17-amazon-corretto.x86_64/bin/java
-[INFO] Building jar: /tmp/cxf-tmp-15716175722893112178/cxf-codegen9599531548665074191.jar
+[INFO] Building jar: /tmp/cxf-tmp-15733272485409852512/cxf-codegen4175295818977752027.jar
 [INFO] 
 [INFO] --- jaxb2-maven-plugin:3.1.0:xjc (xsd-to-java) @ catalog-sync-connector ---
 [INFO] Created EpisodePath [/home/ec2-user/akana-legacy-connectors/catalog-sync-connector/target/generated-sources/jaxb/META-INF/JAXB]: true
@@ -52,12 +52,12 @@
 [INFO] ------------------------------------------------------------------------
 [INFO] Reactor Summary for Akana Legacy Connectors 1.0.0-SNAPSHOT:
 [INFO] 
-[INFO] Akana Legacy Connectors ............................ SUCCESS [  0.097 s]
-[INFO] Catalog Sync Connector ............................. SUCCESS [  5.051 s]
-[INFO] Provider Fetch Connector ........................... SUCCESS [  0.560 s]
+[INFO] Akana Legacy Connectors ............................ SUCCESS [  0.095 s]
+[INFO] Catalog Sync Connector ............................. SUCCESS [  4.979 s]
+[INFO] Provider Fetch Connector ........................... SUCCESS [  0.621 s]
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  6.028 s
-[INFO] Finished at: 2026-04-15T02:05:35Z
+[INFO] Total time:  5.996 s
+[INFO] Finished at: 2026-04-15T02:12:21Z
 [INFO] ------------------------------------------------------------------------

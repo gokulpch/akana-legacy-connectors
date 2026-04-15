@@ -1,8 +1,7 @@
 /*
- * Akana Bundle: catalog-sync-connector
- * File:         src/main/java/com/lg/akana/catalog/model/SessionHandle.java
+ * Spring Boot Application: catalog-sync-service
+ * File:         src/main/java/com/acme/demo/catalog/model/SessionHandle.java
  * Invariants:   INV-CS-01, INV-CS-04
- * Smells:       Java8, raw-types, verbose-getters-setters, manual-nulls
  * NOT FOR PRODUCTION - synthetic demo asset for ATX showcase.
  */
 package com.acme.demo.catalog.model;
@@ -56,8 +55,9 @@ public class SessionHandle {
         return (now - issuedAtMillis) > ttlMillis;
     }
 
+    @Override
     public String toString() {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         sb.append("SessionHandle{");
         sb.append("handle='").append(handle).append('\'');
         sb.append(", issuedAtMillis=").append(issuedAtMillis);

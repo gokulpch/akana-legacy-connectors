@@ -1,8 +1,7 @@
 /*
- * Akana Bundle: catalog-sync-connector
- * File:         src/main/java/com/lg/akana/catalog/model/CatalogResponse.java
+ * Spring Boot Application: catalog-sync-service
+ * File:         src/main/java/com/acme/demo/catalog/model/CatalogResponse.java
  * Invariants:   INV-CS-02, INV-CS-03
- * Smells:       Java8, raw-types, verbose-getters-setters, manual-nulls
  * NOT FOR PRODUCTION - synthetic demo asset for ATX showcase.
  */
 package com.acme.demo.catalog.model;
@@ -24,8 +23,7 @@ public class CatalogResponse {
     private String locale;
     private boolean newAlert;
 
-    // Raw type on purpose - legacy smell
-    private List items;
+    private List<Object> items;
     private String cursor;
 
     public CatalogResponse() {
@@ -63,11 +61,11 @@ public class CatalogResponse {
         this.newAlert = newAlert;
     }
 
-    public List getItems() {
+    public List<Object> getItems() {
         return items;
     }
 
-    public void setItems(List items) {
+    public void setItems(List<Object> items) {
         this.items = items;
     }
 
@@ -86,8 +84,9 @@ public class CatalogResponse {
         return responseCode == 0;
     }
 
+    @Override
     public String toString() {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         sb.append("CatalogResponse{");
         sb.append("responseCode=").append(responseCode);
         sb.append(", handle='").append(handle).append('\'');

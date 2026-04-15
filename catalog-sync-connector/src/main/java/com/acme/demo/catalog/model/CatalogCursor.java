@@ -1,8 +1,7 @@
 /*
- * Akana Bundle: catalog-sync-connector
- * File:         src/main/java/com/lg/akana/catalog/model/CatalogCursor.java
+ * Spring Boot Application: catalog-sync-service
+ * File:         src/main/java/com/acme/demo/catalog/model/CatalogCursor.java
  * Invariants:   INV-CS-04
- * Smells:       Java8, raw-types, verbose-getters-setters, manual-nulls
  * NOT FOR PRODUCTION - synthetic demo asset for ATX showcase.
  */
 package com.acme.demo.catalog.model;
@@ -76,8 +75,9 @@ public class CatalogCursor {
         return (now - issuedAtMillis) > ttlMillis;
     }
 
+    @Override
     public String toString() {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         sb.append("CatalogCursor{");
         sb.append("cursorId='").append(cursorId).append('\'');
         sb.append(", parentHandle='").append(parentHandle).append('\'');

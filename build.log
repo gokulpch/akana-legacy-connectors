@@ -1,0 +1,63 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Akana Legacy Connectors                                            [pom]
+[INFO] Catalog Sync Connector                                             [jar]
+[INFO] Provider Fetch Connector                                           [jar]
+[INFO] 
+[INFO] ---------------< com.acme.demo:akana-legacy-connectors >----------------
+[INFO] Building Akana Legacy Connectors 1.0.0-SNAPSHOT                    [1/3]
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- maven-clean-plugin:3.3.2:clean (default-clean) @ akana-legacy-connectors ---
+[INFO] 
+[INFO] ----------------< com.acme.demo:catalog-sync-connector >----------------
+[INFO] Building Catalog Sync Connector 1.0.0-SNAPSHOT                     [2/3]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-clean-plugin:3.3.2:clean (default-clean) @ catalog-sync-connector ---
+[INFO] Deleting /home/ec2-user/akana-legacy-connectors/catalog-sync-connector/target
+[INFO] 
+[INFO] --- cxf-codegen-plugin:4.0.4:wsdl2java (generate-sources) @ catalog-sync-connector ---
+[INFO] Running code generation in fork mode...
+[INFO] The java executable is /usr/lib/jvm/java-17-amazon-corretto.x86_64/bin/java
+[INFO] Building jar: /tmp/cxf-tmp-15733272485409852512/cxf-codegen4175295818977752027.jar
+[INFO] 
+[INFO] --- jaxb2-maven-plugin:3.1.0:xjc (xsd-to-java) @ catalog-sync-connector ---
+[INFO] Created EpisodePath [/home/ec2-user/akana-legacy-connectors/catalog-sync-connector/target/generated-sources/jaxb/META-INF/JAXB]: true
+[INFO] Ignored given or default xjbSources [/home/ec2-user/akana-legacy-connectors/catalog-sync-connector/src/main/xjb], since it is not an existent file or directory.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ catalog-sync-connector ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] Copying 1 resource from target/generated-sources/jaxb to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ catalog-sync-connector ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 30 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] ---------------< com.acme.demo:provider-fetch-connector >---------------
+[INFO] Building Provider Fetch Connector 1.0.0-SNAPSHOT                   [3/3]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-clean-plugin:3.3.2:clean (default-clean) @ provider-fetch-connector ---
+[INFO] Deleting /home/ec2-user/akana-legacy-connectors/provider-fetch-connector/target
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ provider-fetch-connector ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ provider-fetch-connector ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 9 source files with javac [debug release 17] to target/classes
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Akana Legacy Connectors 1.0.0-SNAPSHOT:
+[INFO] 
+[INFO] Akana Legacy Connectors ............................ SUCCESS [  0.095 s]
+[INFO] Catalog Sync Connector ............................. SUCCESS [  4.979 s]
+[INFO] Provider Fetch Connector ........................... SUCCESS [  0.621 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.996 s
+[INFO] Finished at: 2026-04-15T02:12:21Z
+[INFO] ------------------------------------------------------------------------

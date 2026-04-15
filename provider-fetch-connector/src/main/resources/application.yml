@@ -1,0 +1,39 @@
+# Provider Fetch Service - Spring Boot Configuration
+# Replaces: WS-Policy XML (provider-fetch.xml) and config.properties
+# Values match original WS-Policy XML exactly (INV-X-01)
+# NOT FOR PRODUCTION - synthetic demo asset for ATX showcase.
+
+provider-fetch:
+  # INV-X-01: timeout read by Java (from <lg:timeout millis="30000"/>)
+  timeout-millis: 30000
+
+  # INV-PF-02: per-IP rate limit configuration
+  rate-limit:
+    # From <lg:rateLimit perIpPer24h="24"/>
+    per-ip-per-24h: 24
+
+  # INV-X-02: fault mapping rules
+  fault-mapping:
+    # From <lg:rule providerCode="0" outcome="success"/>
+    success-code: 0
+
+  # Endpoint URL (INV-PF-01: supports both PUT and POST)
+  endpoints:
+    fetch: ${FETCH_PROVIDER_ENDPOINT:http://provider.example.acme/data/v1/fetch}
+
+  # INV-PF-01: Preferred HTTP verb (PUT or POST)
+  preferred-verb: PUT
+
+# Spring Data Redis configuration (INV-PF-05: replaces Jedis)
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+# Spring Boot management endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
